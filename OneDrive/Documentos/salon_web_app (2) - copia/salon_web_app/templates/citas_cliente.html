@@ -1,0 +1,35 @@
+{% extends 'layout.html' %} {% block content %}
+<div class="card shadow-lg border-0 rounded-lg">
+  <div class="card-header text-center">
+    <h2 class="my-3"><i class="fas fa-calendar-check me-2"></i>Mis Citas</h2>
+  </div>
+  <div class="card-body p-4">
+    <div class="table-responsive">
+      <table class="table table-striped table-hover align-middle">
+        <thead class="table-dark">
+          <tr>
+            <th>Fecha</th>
+            <th>Hora</th>
+            <th>Servicio</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for cita in citas %}
+          <tr>
+            <td>{{ cita.fecha }}</td>
+            <td>{{ cita.hora }}</td>
+            <td>{{ cita.nombre_servicio }}</td>
+          </tr>
+          {% else %}
+          <tr>
+            <td colspan="3" class="text-center py-4">
+              No tienes citas agendadas.
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

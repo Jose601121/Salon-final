@@ -1,0 +1,73 @@
+{% extends 'layout.html' %} {% block content %}
+<div class="container">
+  <div class="row justify-content-center">
+    <div class="col-lg-6 col-md-8">
+      <div class="card shadow-lg border-0 rounded-lg mt-5">
+        <div class="card-header text-center">
+          <h2 class="my-4">
+            <i class="fas fa-user-edit me-2"></i>Editar Cliente
+          </h2>
+        </div>
+        <div class="card-body p-4">
+          <form method="post">
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label class="form-label"
+                  >Nombre(s) <span class="text-danger">*</span></label
+                >
+                <input
+                  type="text"
+                  name="nombre"
+                  class="form-control"
+                  value="{{ cliente.nombre }}"
+                  required
+                />
+              </div>
+              <div class="col-md-6 mb-3">
+                <label class="form-label"
+                  >Apellidos <span class="text-danger">*</span></label
+                >
+                <input
+                  type="text"
+                  name="apellidos"
+                  class="form-control"
+                  value="{{ cliente.apellidos }}"
+                  required
+                />
+              </div>
+            </div>
+            <div class="mb-3">
+              <label class="form-label"
+                >Teléfono <span class="text-danger">*</span></label
+              ><input
+                type="tel"
+                name="telefono"
+                class="form-control"
+                value="{{ cliente.telefono }}"
+                required
+              />
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Correo Electrónico</label
+              ><input
+                type="email"
+                name="correo"
+                class="form-control"
+                value="{{ cliente.correo_electronico }}"
+              />
+            </div>
+            <div class="d-grid mt-4">
+              <button type="submit" class="btn btn-primary">
+                Guardar Cambios
+              </button>
+            </div>
+          </form>
+        </div>
+        <div class="card-footer text-center py-3">
+          <a href="{{ url_for('gestionar_clientes') }}">Cancelar</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

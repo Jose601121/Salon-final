@@ -1,0 +1,36 @@
+{% extends 'layout.html' %}
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-lg-7 col-md-9">
+            <div class="card shadow-lg border-0 rounded-lg mt-5">
+                <div class="card-header text-center"><h2 class="my-4"><i class="fas fa-calendar-alt me-2"></i>Editar Cita</h2></div>
+                <div class="card-body p-4">
+                    <form method="post">
+                        <div class="mb-3"><label class="form-label">Servicio <span class="text-danger">*</span></label>
+                            <select name="id_servicio" class="form-select" required>
+                                {% for servicio in servicios %}<option value="{{ servicio.id_servicio }}" {% if servicio.id_servicio == cita.id_servicio %}selected{% endif %}>{{ servicio.nombre_servicio }}</option>{% endfor %}
+                            </select>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3"><label class="form-label">Fecha <span class="text-danger">*</span></label><input type="date" name="fecha" value="{{ cita.fecha }}" class="form-control" required></div>
+                            <div class="col-md-6 mb-3"><label class="form-label">Hora <span class="text-danger">*</span></label>
+                                <select name="hora" class="form-select" required>
+                                    {% set horarios = ["09:00", "10:00", "11:00", "12:00", "13:00", "14:00", "15:00", "16:00", "17:00", "18:00"] %}
+                                    {% for h in horarios %}<option {% if h == cita.hora %}selected{% endif %}>{{ h }}</option>{% endfor %}
+                                </select>
+                            </div>
+                        </div>
+                        <div class="d-grid mt-3">
+                            <button type="submit" class="btn btn-primary">Guardar Cambios</button>
+                        </div>
+                    </form>
+                </div>
+                <div class="card-footer text-center py-3">
+                    <a href="{{ url_for('citas') }}">Cancelar</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

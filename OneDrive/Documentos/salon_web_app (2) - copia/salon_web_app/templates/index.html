@@ -1,0 +1,70 @@
+{% extends 'layout.html' %} {% block content %}
+<div class="container">
+  <div class="row justify-content-center">
+    <div class="col-lg-10">
+      <div class="card shadow-lg border-0 rounded-lg mt-4">
+        <div class="card-body p-5">
+          <div class="text-center">
+            <h1 class="display-4">Bienvenido, {{ session.nombre_display }}</h1>
+            <p class="lead subtitle">
+              Selecciona una de las siguientes opciones para comenzar.
+            </p>
+          </div>
+
+          <hr class="my-4" />
+
+          <div class="row g-4 justify-content-center">
+            <div class="col-md-4">
+              <a href="{{ url_for('agendar') }}" class="card-link">
+                <div class="card h-100 text-center card-action">
+                  <div class="card-body">
+                    <div class="card-icon">
+                      <i class="fas fa-calendar-plus"></i>
+                    </div>
+                    <h5 class="card-title">
+                      {% if session.rol == 'Cliente' %}Agendar mi Cita{% else
+                      %}Agendar Cita{% endif %}
+                    </h5>
+                    <p class="card-text">Crea una nueva reserva.</p>
+                  </div>
+                </div>
+              </a>
+            </div>
+            <div class="col-md-4">
+              <a href="{{ url_for('citas') }}" class="card-link">
+                <div class="card h-100 text-center card-action">
+                  <div class="card-body">
+                    <div class="card-icon"><i class="fas fa-list-alt"></i></div>
+                    {% if session.rol == 'Cliente' %}
+                    <h5 class="card-title">Mis Citas</h5>
+                    <p class="card-text">Consulta el historial de tus citas.</p>
+                    {% else %}
+                    <h5 class="card-title">Gestionar Citas</h5>
+                    <p class="card-text">Edita y consulta todas las citas.</p>
+                    {% endif %}
+                  </div>
+                </div>
+              </a>
+            </div>
+            {% if session.rol == 'Administrador' %}
+            <div class="col-md-4">
+              <a href="{{ url_for('gestionar_clientes') }}" class="card-link">
+                <div class="card h-100 text-center card-action">
+                  <div class="card-body">
+                    <div class="card-icon"><i class="fas fa-users"></i></div>
+                    <h5 class="card-title">Gestionar Clientes</h5>
+                    <p class="card-text">
+                      Administra los perfiles de clientes.
+                    </p>
+                  </div>
+                </div>
+              </a>
+            </div>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
